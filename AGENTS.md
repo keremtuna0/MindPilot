@@ -51,6 +51,8 @@ Aynı uzun açıklamayı birden fazla dosyaya kopyalama. Güncel kısa özeti `S
 ## 5. Ürün ilkeleri
 
 - Temel görev, not ve planlama akışları AI olmadan da kullanılabilir olmalı.
+- İlk ürün odağı günlük plan ve görev takibidir; hızlı kayıt ve basit not/hafıza akışları bunu destekler (2026-12-04 kullanıcı kabulü).
+- Görev seçimi, zamanlayıcı kullanımı ve görev tamamlama ayrı davranışlardır. Zamanlayıcı zorunlu tutulmaz; zamanlayıcısız tamamlamada hayali çalışma süresi üretilmez. Cihazdaki sessize alma/odak kontrolü ayrıca isteğe bağlıdır ve teknik uygunluğu doğrulanmadan destekleniyor diye sunulmaz.
 - Hızlı bilgi kaydı ve günlük plana erişim, kullanıcıya ek yönetim yükü oluşturmamalı.
 - DayPilot ve SecondMind tek ürünün birbirini destekleyen alanlarıdır; ayrı servis zorunluluğu anlamına gelmez.
 - Orijinal kullanıcı kaydı ile AI çıkarımı ayrıştırılmalı; kayıt düzeltilebilir ve silinebilir olmalı.
@@ -120,6 +122,10 @@ Aynı uzun açıklamayı birden fazla dosyaya kopyalama. Güncel kısa özeti `S
 - Kullanıcı istemedikçe geçmişi yeniden yazma, force push yapma veya kullanıcı değişikliklerini sıfırlama.
 - Push, yayın veya deployment için mevcut yetkilendirmeyi esas al; yerel değişikliği uzakta yayınlanmış gibi sunma.
 - Depo kurulduğunda ignore kuralları, secret yönetimi, kurulum ve doğrulama komutlarını gerçek projeye göre ekle.
+- Kullanıcı 2026-12-04 tarihinde sonraki çalışmalarda commit/push zamanını ve uygun commit mesajını açıklamamızı istedi. Anlamlı bir aşama doğrulandığında mevcut Git durumuna göre kayıt noktası öner; her küçük mesaj için commit isteme.
+- Öneride değişen dosyaları, neden şimdi commit yapılacağını ve kısa bir mesajı belirt. Belge için `docs:`, yeni davranış için `feat:`, hata düzeltmesi için `fix:` kullanılabilir; bu hafif bir mesaj düzenidir, ek araç kurulmasını gerektirmez.
+- Commit yerel geçmiş kaydıdır; push, commitleri uzak depoya gönderir. Tamamlanmış ve kontrol edilmiş işten sonra veya oturum sonunda push öner. Kullanıcının bu talebi kendiliğinden commit/push yapma yetkisi değildir.
+- Komut verirken önce `git status` ve diff incelemesini, sonra yalnızca ilgili dosyaların eklenmesini öner. İlgisiz değişiklikleri topluca stage etme. Uygulama geliştirmede yeni kodu kapsayan kontroller geçmeden doğrulandı diye push önerme.
 
 ## 12. Güncelleme protokolü
 

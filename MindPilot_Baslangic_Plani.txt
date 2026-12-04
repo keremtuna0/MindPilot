@@ -139,6 +139,18 @@ AI öneri üretebilir ancak tarih hesaplamaları, çakışma kontrolleri, veri b
 
 Kullanıcı, sistemin oluşturduğu plan üzerinde kontrol sahibi olmalı. Önemli plan değişiklikleri açıklanabilir, geri alınabilir ve kullanıcı tarafından onaylanabilir olmalı.
 
+### İlk kullanım odağı ve isteğe bağlı çalışma oturumları
+
+2026-12-04 tarihinde kabul edilen ilk ürün odağı günlük plan ve görev takibidir. Hızlı kayıt bu akışı besler; SecondMind başlangıçta temel not kaydı ve aramayla destekler. Bu seçim tüm MVP ayrıntılarının kesinleştiği anlamına gelmez.
+
+Kullanıcı bir görevi “Şu an yapacağım” olarak seçebilmeli. Göreve bağlı zamanlayıcı başlatmak isteğe bağlı olmalı; görev doğrudan “Yapıldı” olarak da işaretlenebilmeli.
+
+Zamanlayıcıyla yapılan çalışma oturumları görevle ilişkilendirilerek saklanabilmeli ve sonradan görülebilmeli. Bir göreve farklı zamanlarda birden fazla çalışma oturumu bağlanabilmesi hedefleniyor. Zamanlayıcısız tamamlanan görevler için ölçülmemiş süre uydurulmamalı. Zamanlayıcıyı durdurmak veya sürenin dolması görevin otomatik olarak tamamlandığı anlamına gelmemeli.
+
+Forest benzeri bir odak deneyiminden esinlenerek, çalışma sırasında dikkat dağıtıcı uygulamaları/bildirimleri sessize alma veya odak desteği de isteğe bağlı bir ürün hedefi olarak eklendi. Bu bir uygulama engelleme ya da tüm platformlarda kontrol garantisi değildir. Platform izinleri, desteklenebilen davranış ve sürüm kapsamı araştırılacak. Bu seçenek kapalıyken veya izin verilmediğinde görev ve zamanlayıcı akışı kullanılabilmeli.
+
+Önce günlük görev akışı, ardından temel zamanlayıcı ve oturum kaydı; cihaz düzeyindeki odak desteği ise teknik değerlendirmeden sonra ele alınacak. 2026-12-04 tarihinde ilk zamanlayıcı için ileri sayım ve başlat/duraklat/devam et/bitir kontrolleri kabul edildi. Duraklatılan süre çalışma toplamına katılmayacak. İlk çalışan sürüm mobil olacak; bilgisayar erişimi ve widget daha sonra ele alınacak. Android ve iPhone test cihazlarına erişim mevcut; ilk test sırası henüz seçilmedi. Uygulama kapanınca toparlanma ve diğer kesinti ayrıntıları ayrıca netleştirilecek. Güncel kapsam ve kabul senaryoları `docs/MVP.md` içinde takip edilir.
+
 ### Günlük ve haftalık değerlendirme
 
 - Tamamlanan görevler

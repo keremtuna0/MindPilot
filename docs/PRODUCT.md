@@ -2,13 +2,15 @@
 
 Son güncelleme: 2026-12-04 (Europe/Istanbul)
 
-**Durum:** Başlangıç vizyonundan çıkarılmış ürün keşfi taslağı. Aşağıdaki hipotezler gerçek kullanım veya kullanıcı araştırmasıyla henüz doğrulanmadı. Bu belge teknoloji seçmez ve geliştirme taahhüdü oluşturmaz.
+**Durum:** İlk odak olarak günlük plan ve görev takibi 2026-12-04 tarihinde kullanıcı tarafından kabul edildi. İsteğe bağlı görev zamanlayıcısı, oturum geçmişi ve odak desteği ürün planına eklendi. Problem/kitle hipotezleri gerçek kullanım veya kullanıcı araştırmasıyla henüz doğrulanmadı; tüm MVP ve teknik ayrıntılar kesinleşmedi.
 
 ## 1. Problem hipotezi
 
 Okul, kişisel projeler ve günlük sorumluluklar arasında çalışan bir kişi, aklına gelen bilgiyi kaydetmek, daha sonra bulmak ve yapılacak işe çevirmek için farklı yerlere başvurmak zorunda kalabilir. Kayıt ile eylem arasındaki bu kopukluk, unutulan işler veya tekrar aranan bilgiler oluşturabilir.
 
-MindPilot'un deneyeceği çözüm: **Bilgiyi hızlı kaydet, gerektiğinde bul, yapılacak işi bugünün listesine taşı ve sonucunu takip et.**
+MindPilot'un ilk odağı: **Bugün yapacaklarını seç, sıradaki işe yönel, istersen süre tut ve tamamlanma durumunu takip et.**
+
+Hızlı kayıt bu günlük akışı besler; notları geri bulma ve göreve dönüştürme destekleyici rol üstlenir. Zamanlayıcı kullanmak görev tamamlamanın ön koşulu değildir.
 
 Bu cümle uzun vadeli akıllı planlama ve hafıza vizyonunun ilk sınanabilir parçasıdır. Kullanıcının şu an kaç araç kullandığı, ne sıklıkla iş unuttuğu ve en büyük sorunun gerçekten bu olup olmadığı henüz ölçülmedi.
 
@@ -18,7 +20,7 @@ Bu cümle uzun vadeli akıllı planlama ve hafıza vizyonunun ilk sınanabilir p
 
 İlk kullanıcı profili hipotezi: Ders, proje ve kişisel sorumluluklarını birlikte yürüten; gün içinde telefondan kısa kayıtlar ekleyip daha sonra bunlarla çalışmak isteyen kişi.
 
-Masaüstü kullanımı ve widget kabul edilmiş ürün hedefleridir. İlk denemenin hangi cihazları kapsayacağı [MVP taslağındaki](MVP.md) açık kararlardan biridir.
+İlk kullanılabilir sürümün mobil akışla başlaması, bilgisayar erişimi ve widget'ın daha sonraki aşamaya bırakılması kabul edildi. Kerem hem Android hem iPhone'a erişebiliyor; iki cihaz ailesinde test yapma imkânı var. İlk geliştirme/test sırası ve dağıtım yöntemi henüz seçilmedi. Ayrıntılar [MVP planında](MVP.md) tutulur.
 
 ## 3. Üç somut kullanım senaryosu
 
@@ -34,10 +36,12 @@ Masaüstü kullanımı ve widget kabul edilmiş ürün hedefleridir. İlk deneme
 ### S-02 — Bugün yapacağım işi belirleyip tamamlamak
 
 - **Tetikleyici:** Kullanıcı çalışmaya başlamadan önce günlük işlerini görmek ister.
-- **Akış:** Açık görevleri gör, bir görevi bugün için elle seç, Bugün görünümünde bul, tamamla.
-- **Beklenen sonuç:** Kullanıcı bugün seçtiği işleri ve tamamlanma durumlarını ayırt eder.
-- **Kontrol:** Tamamlanma durumu yeniden açılışta korunmalı; yanlışlıkla tamamlanan görev tekrar açılabilmeli.
-- **Öğrenilecek konu:** Görev durumları, tarih davranışı, güncelleme işlemleri ve arayüzün backend ile tutarlılığı.
+- **Akış:** Açık görevleri gör, bugün yapacaklarını seç, bir görevi “Şu an yapacağım” olarak belirle. İstersen zamanlayıcı başlat; istersen süre tutmadan çalışıp “Yapıldı” olarak işaretle.
+- **Beklenen sonuç:** Bugünkü işler, seçili iş, görev tamamlanması ve varsa çalışma oturumları anlaşılır biçimde ayrılır.
+- **Kontrol:** Tamamlanma durumu yeniden açılışta korunmalı; yanlışlıkla tamamlanan görev tekrar açılabilmeli. Zamanlayıcı çalıştırmadan tamamlamak mümkün olmalı.
+- **Öğrenilecek konu:** Görev durumları, tarih davranışı, çalışma oturumlarının kalıcılığı ve arayüzün backend ile tutarlılığı.
+
+S-02 kabul edilmiş ana kullanım akışıdır. S-01 ve S-03 bunu destekler; ayrıntılı kapsamları MVP değerlendirmesinde ele alınır.
 
 ### S-03 — Kaydettiğim bilgiyi bulup bir işe dönüştürmek
 
@@ -47,7 +51,23 @@ Masaüstü kullanımı ve widget kabul edilmiş ürün hedefleridir. İlk deneme
 - **Kontrol:** Bilinen bir not metindeki kelimeyle bulunmalı; sonuç yoksa açıkça belirtilmeli. Göreve dönüştürme başarısız olduğunda orijinal not değişmemeli.
 - **Öğrenilecek konu:** Basit arama, kayıtlar arasındaki ilişki ve veri kaybetmeden dönüşüm.
 
-Bu akışlar öneridir. Ayrı bir sohbet ekranı, doğal dil çözümleme veya otomatik sınıflandırma gerektirmez.
+### İsteğe bağlı zamanlayıcı ve odak desteği
+
+Kabul edilen özellikler:
+
+- “Şu an yapacağım” seçimi, zamanlayıcıyı kendiliğinden başlatmaz.
+- İlk zamanlayıcı ileri sayan kronometredir; başlat, duraklat, devam et ve oturumu bitir kontrolleri sunar. Duraklatılan aralıklar çalışma süresinden çıkarılır; devam et aynı oturumun ölçümünü sürdürür.
+- Kullanıcı seçili göreve bağlı çalışma oturumu başlatabilir; oturumun görev, başlangıç, bitiş ve ölçülen süre bilgileri sonradan görülebilmelidir. Kesilmiş/açık oturumların nasıl gösterileceği tasarımda netleştirilecek.
+- Bir görev için farklı zamanlarda birden fazla oturum tutulabilmesi hedeflenir. Ölçülen süre, kullanıcının gerçekten verimli çalıştığının kanıtı olarak sunulmaz.
+- Oturumu bitirmek görevi otomatik tamamlamaz. Kullanıcı görevin tamamlanıp tamamlanmadığını ayrıca belirler.
+- Zamanlayıcı olmadan doğrudan tamamlama mümkündür; bu durumda çalışma süresi “ölçülmedi” olarak ele alınır.
+- Cihaz düzeyinde sessize alma/odak yardımı ayrıca isteğe bağlıdır. Kapalı veya izinsiz olduğunda görev ve zamanlayıcı kullanımı engellenmez.
+
+**Somut örnek:** “Sunuma hazırlan” görevi seçilir; kullanıcı zamanlayıcıyı başlatıp çalışır. Oturum bitince ölçülen süre kaydedilir. İş bitmediyse görev açık kalır ve daha sonra yeni oturum başlatılabilir. Başka bir görev süre tutulmadan doğrudan tamamlanabilir.
+
+Forest benzeri odak deneyimi kullanıcı tarafından referans verildi; Forest'ın güncel teknik özellikleri araştırılmadı. Uygulamaları/bildirimleri sessize alma ile başka uygulamaları engelleme aynı gereksinim değildir. Desteklenen cihazlar ve izinler belirlenmeden tam uygulama kontrolü vaat edilmez. Bu özellik için ayrı teknik uygunluk değerlendirmesi yapılacak.
+
+Bu akışlar sohbet ekranı, doğal dil çözümleme veya otomatik sınıflandırma gerektirmez.
 
 ## 4. İlk değer önerisi
 
@@ -62,6 +82,7 @@ Bu bir farklılaşma hipotezidir. Rakip ürünlerde bu davranışların bulunmad
 | Gerçek bilgi kaydı için kullanılıyor mu? | Önerilen 7 günlük kişisel denemede eklenen gerçek not ve görevler |
 | Kayıt daha sonra işe yarıyor mu? | Yeniden bulunan bir not ve ondan oluşturulan görev örneği |
 | Günlük takibe yardımcı oluyor mu? | Bugün için seçilen ve tamamlanan işlerin gözden geçirilmesi |
+| İsteğe bağlı süre takibi yararlı mı? | Aynı görevde kayıtlı oturumları görebilmek ve zamanlayıcısız tamamlamada ek engelle karşılaşmamak |
 | Güvenilir mi? | Kaybolan kayıt, yanlış başarı mesajı veya tutarsız durum olup olmadığı |
 | Kullanmak zahmetli mi? | Kayıt sırasında takılınan adımların kısa gözlem notları |
 
@@ -75,8 +96,9 @@ Uzun vadeli planlama motoru, kaynaklı AI hafızası, ses/görsel işleme ve mas
 
 ## 7. Bir sonraki görüşmede netleştirilecekler
 
-1. Bu üç senaryodan hangisi bugün en fazla ihtiyaç duyulan akış?
-2. İlk deneme yalnızca Kerem'in telefonunda mı olacak, bilgisayardan erişim de gerekli mi?
-3. Basit metin notu ve elle seçilen günlük görevler ilk kullanım için yeterli mi?
+1. İlk kullanıcı/hesap kapsamı ve bağlantı yokken beklenen davranış nedir?
+2. Uygulamanın arka plana geçmesi/kapanması, görev değişimi ve birden fazla cihazda oturum davranışı nasıl olmalı?
+3. İlk mobil geliştirme/test sırası ve dağıtım yöntemi teknoloji değerlendirmesinde belirlenecek; Android ve iPhone'a erişim mevcut.
+4. Cihaz düzeyindeki odak desteğinin sürümü ve teknik uygunluğu platform değerlendirmesinde araştırılacak.
 
 Bu cevaplardan sonra MVP daraltılıp kabul edilebilir. Platform, bağlantı ve hesap gereksinimleri netleşince teknoloji değerlendirmesine geçilir.

@@ -6,11 +6,13 @@ Günlük görevleri, planları ve kişisel notları bir araya getirmeyi hedefley
 
 ## Ne geliştirmek istiyoruz?
 
-- **DayPilot:** Günlük görev, plan ve hedef yönetimi.
+- **DayPilot:** İlk odağı kabul edilen günlük plan ve görev takibi; isteğe bağlı görev zamanlayıcısı ve çalışma oturumu geçmişi.
 - **SecondMind:** Bilgiyi hızlı kaydetme ve gerektiğinde geri bulma.
 - **Masaüstü ve widget:** Bilgisayarda kullanım ve küçük bir hızlı erişim paneli; geliştirme aşaması henüz belirlenmedi.
 
-İlk amaç, AI olmadan da faydalı bir temel akış oluşturmak. AI yetenekleri gerçek ihtiyaçlara göre aşamalı değerlendirilecek.
+İlk amaç, AI olmadan da faydalı bir temel akış oluşturmak. Görevler zamanlayıcı kullanmadan tamamlanabilir. İsteğe bağlı odak/sessize alma desteği ürün planına dahildir; platform uygunluğu ve geliştirme aşaması araştırılacaktır. AI yetenekleri gerçek ihtiyaçlara göre aşamalı değerlendirilecek.
+
+İlk çalışan akış mobilde kurulacak; bilgisayar erişimi ve widget daha sonra gelecek. İlk zamanlayıcı ileri sayacak; duraklatıp devam etmek mümkün olacak ve mola süresi çalışma toplamına katılmayacak.
 
 ## Nereden başlamalı?
 
@@ -30,7 +32,7 @@ Backend geliştirme ve sonrasında AI Engineering öğrenimi bu projenin amaçla
 
 ## Yerel sürüm takibi
 
-Bu klasörde Git deposu `main` dalıyla başlatıldı. `git status` yerel değişiklikleri, `git log --oneline` ise oluşturulmuş commitleri gösterir. GitHub bağlantısı ve yayın henüz kurulmadı.
+Bu klasörde Git deposu `main` dalıyla başlatıldı. `git status` yerel değişiklikleri, `git log --oneline` ise oluşturulmuş commitleri gösterir. GitHub deposu [keremtuna0/MindPilot](https://github.com/keremtuna0/MindPilot), `origin` olarak bağlıdır; `main`, `origin/main` dalını takip eder. İlk commit kullanıcı tarafından pushlandı. Bu, uygulamanın deploy edildiği anlamına gelmez.
 
 `.gitignore`, yerel ortam dosyalarını ve önceki belge aktarımından kalan yardımcı dosyaları sürüm takibinin dışında tutar. Bu kurallar ihtiyaç oluştukça genişletilecek. Bir dosyayı ignore etmek, daha önce commit edilmiş içeriği geçmişten silmez.
 
