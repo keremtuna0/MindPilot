@@ -1,0 +1,733 @@
+# MindPilot — Personal Life Management & AI Memory System
+
+## 1. Projenin amacı ve başlangıç bağlamı
+
+Bu ChatGPT projesini sıfırdan profesyonel bir yazılım ürünü geliştirmek, geliştirme sürecinde kendimi teknik olarak ilerletmek ve ortaya çıkan ürünü gerçek hayatta kullanabileceğim, yayınlayabileceğim ve GitHub portföyümde sergileyebileceğim bir seviyeye getirmek için oluşturuyorum.
+
+Projenin geçici adı **MindPilot**. İsim daha sonra değiştirilebilir.
+
+Proje, daha önce üzerinde düşündüğüm iki farklı uygulama fikrinin birleştirilmesinden oluşuyor:
+
+- **DayPilot:** Akıllı günlük planlama, görev, hedef ve zaman yönetimi sistemi.
+- **SecondMind:** Kişisel dijital hafıza, bilgi toplama, anlamlandırma ve hatırlama sistemi.
+
+Bu iki sistem birbirinden bağımsız uygulamalar olmayacak. DayPilot uygulamanın ana kullanım alanını, SecondMind ise uygulamanın kişisel hafıza ve bilgi yönetimi altyapısını oluşturacak.
+
+Temel amacımız sıradan bir yapılacaklar listesi, takvim, not alma uygulaması veya bir LLM API'sine bağlanan basit bir chatbot geliştirmek değil. Kullanıcının günlük yaşamını, sorumluluklarını, hedeflerini, projelerini, geçmiş bilgilerini ve düşüncelerini bir araya getiren, zaman içerisinde daha kullanışlı hale gelen bir kişisel yönetim sistemi geliştirmek istiyorum.
+
+Uygulama mobil öncelikli olacak; aynı hesap ve verilerle masaüstünde de kullanılabilmesi ürün hedefleri arasında yer alacak. Masaüstünde tam arayüze ek olarak küçük bir widget veya hızlı erişim paneli sunulması hedefleniyor. Masaüstü desteğinin ve widget'ın hangi sürümde geliştirileceği henüz kesinleşmedi.
+
+## 2. Benim teknik geçmişim ve kariyer hedeflerim
+
+Yazılım mühendisliği öğrencisiyim. Öncelikli kariyer hedefim Backend Developer olarak çalışabilecek seviyeye gelmek. Bunun devamında AI Engineering alanında kendimi geliştirmek ve backend tecrübemi yapay zekâ sistemleriyle birleştirmek istiyorum.
+
+Şu ana kadar farklı seviyelerde deneyim kazandığım teknolojiler ve alanlar:
+
+- Go ve Fiber
+- PostgreSQL
+- REST API
+- JWT authentication ve refresh token
+- Docker
+- Git ve GitHub
+- Postman
+- Python
+- Django ve Django REST Framework
+- JavaScript ve Node.js
+- React Native ve Expo kullanılan mobil projeler
+- Machine Learning
+- Pandas ve scikit-learn
+- Temel yazılım mimarisi ve proje yönetimi
+
+Go ile backend geliştirme üzerine staj yaptım. Ayrıca üniversite projelerinde makine öğrenmesi, backend geliştirme ve takım halinde yazılım geliştirme deneyimim oldu.
+
+Mevcut GitHub portföyümde ShopStats, GoodTracker ve Python Practice Projects bulunuyor. Ayrıca CafeStock isimli bir stok yönetim sistemi geliştirmeyi planlıyorum.
+
+MindPilot'un bu projelerden farklı olarak daha kapsamlı backend mühendisliği, AI Engineering, sistem tasarımı ve production seviyesinde yazılım geliştirme yetkinliklerimi göstermesini istiyorum.
+
+Ancak bildiğim teknolojileri eksiksiz veya ileri seviyede bildiğimi varsayma. Bu projede temellerimi güçlendirmek, eksiklerimi tespit etmek ve yeni teknolojileri gerçekten öğrenmek istiyorum.
+
+## 3. Ürün vizyonu
+
+MindPilot, kullanıcının hayatındaki farklı bilgi ve sorumluluk türlerini tek bir sistemde bir araya getiren mobil bir kişisel yönetim uygulaması olacak.
+
+Uygulamanın temel felsefesi:
+
+**Capture → Understand → Organize → Remember → Plan → Act → Review**
+
+Yani kullanıcıdan gelen bilgileri toplamak, anlamlandırmak, düzenlemek, gerektiğinde hatırlamak, planlamada kullanmak, kullanıcı onayıyla işlemler gerçekleştirmek ve sonuçları değerlendirmek.
+
+Kullanıcı uygulamaya gün içerisinde mümkün olduğunca az işlem yaparak bilgi ekleyebilmeli.
+
+Örneğin:
+
+- Yarın yapması gereken bir işi yazabilir.
+- Aklına gelen bir proje fikrini kaydedebilir.
+- Bir sınav veya toplantı tarihi ekleyebilir.
+- Gün içerisinde aldığı bir ekran görüntüsünü paylaşabilir.
+- Sesli şekilde düşüncelerini kaydedebilir.
+- Uzun vadeli bir hedef belirleyebilir.
+- Öğrenmek istediği bir konuyu kaydedebilir.
+- Bir sorumluluğunun tarihinin değiştiğini bildirebilir.
+- Geçmişte kaydettiği bir bilgiyi tekrar bulmak isteyebilir.
+
+Sistem bu bilgileri yalnızca depolamamalı. Uygun aşamalarda bunları anlamlandırabilmeli, kategorize edebilmeli, ilgili bilgilerle ilişkilendirebilmeli ve kullanıcının günlük planlamasına katkı sağlayabilmeli.
+
+Uygulama AI özellikleri olmadan da temel işlevlerini yerine getirebilmeli. Yapay zekâ, çalışan bir yazılım sisteminin üzerine eklenen ve sistemi daha yetenekli hale getiren bir bileşen olmalı.
+
+## 4. DayPilot modülü
+
+DayPilot, uygulamanın ana kullanım alanı ve günlük olarak açılmasını sağlayacak temel modülü olacak.
+
+Potansiyel özellikleri:
+
+### Görev yönetimi
+
+- Görev oluşturma, düzenleme ve tamamlama
+- Görev kategorileri
+- Öncelik seviyeleri
+- Deadline yönetimi
+- Tahmini görev süreleri
+- Alt görevler
+- Tekrarlayan görevler
+- Görev bağımlılıkları
+- Ertelenen görevler
+- Tamamlanma geçmişi
+
+### Takvim ve zaman yönetimi
+
+- Günlük, haftalık ve aylık planlama
+- Takvim etkinlikleri
+- Sabit ve esnek zaman blokları
+- Müsait zaman aralıklarının belirlenmesi
+- Çakışan görev ve etkinliklerin tespit edilmesi
+- Time blocking
+- Hatırlatıcılar ve mobil bildirimler
+- İlerleyen aşamalarda harici takvim entegrasyonları
+
+### Hedef ve proje yönetimi
+
+- Kısa, orta ve uzun vadeli hedefler
+- Kişisel projeler
+- Projelere bağlı görevler ve notlar
+- Milestone sistemi
+- Hedef ilerlemesinin takibi
+- Hedeflerin günlük görevlerle ilişkilendirilmesi
+
+### Dinamik planlama motoru
+
+DayPilot'un sıradan bir görev yönetimi uygulamasından ayrılmasını sağlayacak önemli bileşenlerden biri dinamik planlama motoru olacak.
+
+Sistem aşağıdaki faktörleri değerlendirebilmeli:
+
+- Görev öncelikleri
+- Teslim tarihleri
+- Tahmini görev süreleri
+- Kullanıcının müsait olduğu saatler
+- Sabit takvim etkinlikleri
+- Görev bağımlılıkları
+- Kullanıcı tercihleri
+- Tamamlanan ve tamamlanamayan görevler
+- Çalışma ve dinlenme aralıkları
+
+Bu bilgiler doğrultusunda sistem uygun bir günlük plan oluşturabilmeli.
+
+Bir görev tamamlanamadığında, yeni bir etkinlik eklendiğinde veya kullanıcının planı değiştiğinde sistem mevcut planı yeniden değerlendirebilmeli.
+
+Önemli nokta: Planlama motoru tamamen LLM tabanlı olmak zorunda değil. Deterministic algoritmalar, constraint-based scheduling, optimizasyon yöntemleri ve gerektiğinde AI destekli karar mekanizmaları birlikte değerlendirilmeli.
+
+AI öneri üretebilir ancak tarih hesaplamaları, çakışma kontrolleri, veri bütünlüğü ve kesin kurallar güvenilir backend mekanizmalarıyla yönetilmeli.
+
+Kullanıcı, sistemin oluşturduğu plan üzerinde kontrol sahibi olmalı. Önemli plan değişiklikleri açıklanabilir, geri alınabilir ve kullanıcı tarafından onaylanabilir olmalı.
+
+### Günlük ve haftalık değerlendirme
+
+- Tamamlanan görevler
+- Planlanan ve gerçekleşen çalışma süreleri
+- Ertelenen görevler
+- Görev kategorilerine ayrılan zaman
+- Hedef ilerlemeleri
+- Kullanıcının kendi değerlendirmeleri
+- Haftalık özetler
+- Gelecek hafta için öneriler
+
+Bu değerlendirmeler gerçekten kaydedilmiş verilere dayanmalı. Sistem kullanıcının gerçekleştirmediği işlemleri gerçekleştirmiş gibi göstermemeli.
+
+## 5. SecondMind modülü
+
+SecondMind, uygulamanın kişisel hafıza ve bilgi yönetimi katmanını oluşturacak.
+
+Temel amaç, kullanıcının günlük hayatında karşılaştığı veya ürettiği bilgileri düşük sürtünmeyle kaydedebilmesi ve daha sonra kolayca erişebilmesi.
+
+### Bilgi toplama
+
+İlerleyen aşamalarda aşağıdaki veri türlerinin desteklenmesi değerlendirilecek:
+
+- Metin notları
+- Fikirler
+- Ses kayıtları
+- Ekran görüntüleri
+- Fotoğraflar
+- Bağlantılar
+- Belgeler
+- Öğrenme notları
+- Kişisel değerlendirmeler
+- Proje notları
+- Kullanıcı tarafından eklenen diğer bilgiler
+
+Mobil cihazlarda hızlı veri ekleme deneyimi önemli olacak.
+
+Kullanıcı bilgi eklemek için uzun formlar doldurmak veya her bilgiyi manuel olarak kategorize etmek zorunda kalmamalı.
+
+### Bilgi organizasyonu
+
+Sistem gerektiğinde kaydedilen bilgileri:
+
+- Kategorize edebilmeli.
+- Etiketleyebilmeli.
+- Özetleyebilmeli.
+- İlgili projelerle ilişkilendirebilmeli.
+- İlgili hedeflerle ilişkilendirebilmeli.
+- Birbirine benzeyen kayıtları bulabilmeli.
+- Göreve dönüştürülebilecek bilgileri belirleyebilmeli.
+- Tarih veya hatırlatıcı içeren bilgileri tespit edebilmeli.
+
+AI tarafından çıkarılan bilgiler, kullanıcının orijinal kayıtlarından ayırt edilebilmeli. Orijinal bilgiler korunmalı ve yanlış sınıflandırmalar düzeltilebilmeli.
+
+### Akıllı arama ve kişisel hafıza
+
+Kullanıcı yalnızca anahtar kelimelerle değil, doğal dil kullanarak da geçmiş bilgilerine ulaşabilmeli.
+
+Örneğin:
+
+- Geçen ay kaydettiğim mobil uygulama fikirleri nelerdi?
+- CafeStock projesi için daha önce hangi özellikleri düşünmüştüm?
+- Redis öğrenmekle ilgili notlarımı göster.
+- Bu hafta tamamlamam gereken okul sorumlulukları neler?
+- Daha önce iş başvurularıyla ilgili ne planlamıştım?
+
+Bunun için ilerleyen aşamalarda aşağıdaki teknolojiler ve yöntemler değerlendirilecek:
+
+- Embeddings
+- Vector search
+- Semantic search
+- Full-text search
+- Hybrid search
+- Retrieval-Augmented Generation (RAG)
+- Metadata filtering
+- Context retrieval
+- Reranking
+- Memory management
+
+AI tarafından verilen cevaplar mümkün olduğunca kullanıcının gerçek kayıtlarına dayanmalı. Kullanıcıya cevabın hangi notlardan veya bilgilerden elde edildiği gösterilebilmeli.
+
+Sistem yeterli bilgiye sahip olmadığında bunu açıkça belirtmeli.
+
+## 6. DayPilot ve SecondMind entegrasyonu
+
+Projenin asıl farklılaşacağı alan, bu iki modülün birbirinden bağımsız çalışmak yerine birbirini desteklemesi olacak.
+
+Örneğin kullanıcı şu bilgileri ekleyebilir:
+
+- 9 Aralık'ta proje sunumum var.
+- Bu sunum için yaklaşık dört saat hazırlanmam gerekiyor.
+- Yarın akşam çalışıyorum.
+- Sunumda model sonuçlarını açıklamam gerekiyor.
+- Önümüzdeki hazirana kadar backend alanında iş bulabilecek seviyeye gelmek istiyorum.
+- Redis ve Docker konularında kendimi geliştirmeliyim.
+
+Sistem bu bilgileri farklı veri türlerine dönüştürebilir:
+
+- Takvim etkinliği
+- Deadline
+- Görev
+- Proje notu
+- Uzun vadeli hedef
+- Öğrenme hedefi
+- Kullanıcının müsaitlik bilgisi
+
+Daha sonra DayPilot bu bilgilerden yararlanarak uygun çalışma zamanları önerebilir. SecondMind ise ilgili geçmiş notları, bilgileri ve kullanıcı kayıtlarını sağlayabilir.
+
+Örnek sistem davranışı:
+
+Kullanıcı uygulamaya bugün ne yapması gerektiğini sorduğunda sistem yalnızca mevcut görev listesini göstermemeli. Yaklaşan teslim tarihlerini, hedefleri, kullanıcının müsaitliğini ve ilgili kayıtlarını değerlendirerek açıklanabilir bir öneri oluşturabilmeli.
+
+Ancak uygulamanın kullanıcı adına yaptığı veya önerdiği işlemler kontrollü olmalı. Özellikle görev silme, önemli tarihleri değiştirme ve takvim etkinliklerini güncelleme gibi işlemlerde kullanıcı kontrolü korunmalı.
+
+## 7. AI Engineering hedefleri
+
+Bu projede yapay zekâyı yalnızca bir API'ye istek gönderip cevap almak için kullanmak istemiyorum.
+
+Gerçek AI Engineering problemlerini öğrenebileceğim ve uygulayabileceğim bir sistem geliştirmek istiyorum.
+
+Projenin ihtiyaçlarına göre öğrenmek ve uygulamak istediğim konular:
+
+- LLM API integration
+- Prompt engineering
+- Structured outputs
+- Function calling ve tool calling
+- Embeddings
+- Vector databases
+- Semantic search
+- Hybrid retrieval
+- RAG pipelines
+- Context management
+- Long-term memory
+- AI agent workflows
+- Multimodal AI
+- Speech-to-text
+- OCR
+- Document processing
+- AI evaluation
+- Hallucination azaltma yöntemleri
+- Prompt injection güvenliği
+- Model fallback mekanizmaları
+- Token ve maliyet optimizasyonu
+- AI response caching
+- Model seçimi ve karşılaştırması
+- AI observability
+- Human-in-the-loop workflows
+
+Bunların tamamını kullanmak zorunda değiliz. Bir teknolojiyi yalnızca portföyde görünmesi veya popüler olması nedeniyle projeye dahil etmeyelim.
+
+Öncelikle gerçek bir ürün ihtiyacı belirleyelim, ardından bu ihtiyacı çözmek için uygun teknolojiyi seçelim.
+
+Ayrıca traditional Machine Learning yöntemlerinin, optimizasyon algoritmalarının ve LLM tabanlı yöntemlerin hangi durumlarda daha uygun olduğunu da öğrenmek istiyorum.
+
+Kendi modelimizi eğitmek veya fine-tuning yapmak zorunlu bir hedef değil. Gerçek bir ihtiyaç ortaya çıkarsa maliyet ve fayda açısından değerlendirebiliriz.
+
+## 8. Backend Engineering hedefleri
+
+Backend geliştirme bu projenin en önemli teknik öğrenme alanlarından biri olacak.
+
+Aşağıdaki konularda kendimi geliştirmek istiyorum:
+
+- Programming fundamentals
+- Backend architecture
+- REST API design
+- Authentication
+- Authorization
+- Access control
+- Database design
+- SQL
+- Database indexing
+- Database migrations
+- Transactions
+- Data integrity
+- Concurrency
+- Asynchronous processing
+- Background jobs
+- Message queues
+- Caching
+- Rate limiting
+- File storage
+- Notification systems
+- Scheduling algorithms
+- Error handling
+- Input validation
+- API security
+- Unit testing
+- Integration testing
+- End-to-end testing
+- API documentation
+- Logging
+- Monitoring
+- Performance optimization
+- Backup ve recovery
+- Deployment
+- CI/CD
+
+Bu konuları yalnızca teorik olarak öğrenmek yerine proje içerisinde karşılaştığımız gerçek problemler üzerinden uygulamak istiyorum.
+
+Geliştirdiğimiz sistem, yalnızca benim bilgisayarımda çalışan bir prototip olarak kalmamalı. İlerleyen aşamalarda gerçek kullanıcıları destekleyebilecek, güvenli, test edilebilir ve bakımı yapılabilir bir yapıya ulaşmalı.
+
+## 9. Teknoloji stackinin belirlenmesi
+
+Henüz kesinleşmiş bir teknoloji stackimiz yok.
+
+Önceki fikirler arasında şu teknolojiler bulunuyor:
+
+- Go ve Fiber
+- Python ve FastAPI
+- TypeScript
+- React Native ve Expo
+- PostgreSQL
+- Redis
+- pgvector
+- S3 compatible object storage
+- Docker
+- GitHub Actions
+- Linux
+- LLM API sağlayıcıları
+- Open-source AI modelleri
+
+Bunlar kesin kararlar değil, değerlendirilebilecek adaylar.
+
+Teknoloji stackini belirlerken aşağıdaki kriterleri dikkate almanı istiyorum:
+
+- Kariyer hedeflerime katkısı
+- Öğrenme potansiyeli
+- Projenin gerçek gereksinimleri
+- Tek geliştirici olarak sürdürülebilirlik
+- Geliştirme hızı
+- Bakım kolaylığı
+- Güvenlik
+- Performans
+- Ölçeklenebilirlik
+- Hosting ve API maliyetleri
+- İş dünyasında karşılığı
+- Ekosistem ve dokümantasyon
+- Teknolojilerin birbirleriyle uyumu
+
+Gerekirse güncel ve güvenilir kaynaklardan araştırma yaparak alternatif teknolojileri karşılaştır.
+
+Bir teknoloji seçerken yalnızca avantajlarını değil dezavantajlarını, alternatiflerini ve neden diğer seçenekler yerine onu seçtiğimizi de açıkla.
+
+Özellikle şu mimari kararları daha sonra birlikte değerlendirelim:
+
+- Modular monolith veya microservices
+- Tek backend dili veya birden fazla backend dili
+- Ayrı bir AI servisine gerçekten ihtiyaç olup olmadığı
+- Mobil uygulama teknolojisi
+- Masaüstü arayüzü ve widget için teknoloji seçenekleri
+- Mobil ve masaüstü arasında ortak hesap, veri senkronizasyonu ve mümkün olan kod paylaşımı
+- Database ve vector database seçimi
+- Background job altyapısı
+- Authentication yaklaşımı
+- LLM provider bağımlılığının yönetilmesi
+- Cloud veya self-hosted deployment
+- Offline-first veya online-first yaklaşımı
+- Veri senkronizasyonu
+- Free-tier ve düşük maliyetli altyapı seçenekleri
+
+Başlangıçta gereksiz karmaşıklıktan kaçınalım. Sırf profesyonel görünmesi için microservices, Kubernetes veya çok sayıda ayrı servis kullanmayalım.
+
+İhtiyaç doğduğunda mimariyi genişletebileceğimiz, ancak ilk aşamalarda geliştirmeyi zorlaştırmayacak bir sistem tasarlayalım.
+
+## 10. Mobil kullanıcı deneyimi
+
+MindPilot mobile-first bir ürün olacak.
+
+Kullanıcının uygulamayı gün içerisinde sık sık açabilmesi, hızlı işlem yapabilmesi ve karmaşık menülerle uğraşmaması önemli.
+
+Potansiyel ana ekranlar:
+
+- Today / Daily Dashboard
+- Calendar
+- Tasks
+- Goals & Projects
+- Memory
+- Quick Capture
+- AI Assistant
+- Insights
+- Settings
+
+Bunlar kesin ekran listesi değil. Ürün tasarımı sırasında kullanıcı deneyimi açısından yeniden değerlendirilmeli.
+
+Mobil platformun avantajlarından yararlanmak istiyorum:
+
+- Push notifications
+- Quick capture
+- Voice recording
+- Camera integration
+- Share-to-app
+- Widgets
+- Offline access
+- Background synchronization
+
+Bu özelliklerden hangilerinin ilk sürümde bulunması gerektiğini, hangilerinin daha sonra eklenebileceğini ayrıca belirleyelim.
+
+Uygulama sade, modern, hızlı ve günlük kullanıma uygun olmalı. Kullanıcının hayatını yönetmesine yardımcı olurken kendi başına yeni bir yönetim yükü oluşturmamalı.
+
+### Masaüstü kullanımı ve widget
+
+MindPilot'u bilgisayarda da kullanabilmek istiyorum. Mobilde hızlı bilgi toplarken, masaüstünde çalıştığım sırada görevlerimi ve planımı takip edebilmeliyim.
+
+Masaüstü deneyiminde iki kullanım alanı değerlendirilecek:
+
+- Tam arayüz: Takvim düzenleme, proje ve görev yönetimi, uzun not yazma ve kişisel hafızada arama.
+- Küçük widget veya hızlı erişim paneli: Bugünün öncelikli görevlerini ve sıradaki etkinliği görme, görev tamamlama ve hızlı not veya görev ekleme.
+
+Widget için taşınabilirlik, boyutlandırma, isteğe bağlı olarak diğer pencerelerin üzerinde kalma ve odaklanma sayacı aday özelliklerdir. Bunlar henüz kesinleşmiş gereksinimler değildir.
+
+Masaüstüne sabitlenen bir widget ile diğer pencerelerin üzerinde duran küçük bir uygulama penceresi arasındaki tercih, kullanıcı deneyimi ve teknik uygunluk değerlendirmesinde netleştirilecek. Hedef masaüstü işletim sistemleri ve uygulamanın dağıtım biçimi de henüz seçilmedi.
+
+Mobil ve masaüstü aynı kullanıcı hesabını ve kayıtları kullanmalı. Cihazlar arasında yapılan değişikliklerin senkronizasyonu baştan hesaba katılmalı; çevrimdışı kullanımın kapsamı ve eşzamanlı değişikliklerin nasıl çözüleceği mimari aşamasında değerlendirilmeli.
+
+İlk sürümün kapsamını büyütmeden çalışan mobil temeli oluşturmak, masaüstü ve widget desteğini aşamalı geliştirmek başlangıç yaklaşımıdır. Bu desteğin sürüm takvimi MVP planlamasında belirlenecek. Teknoloji seçimi yapılırken masaüstü hedefi, bakım yükü ve tek geliştirici olarak sürdürülebilirlik dikkate alınmalı.
+
+## 11. Güvenlik ve kişisel veri gizliliği
+
+Uygulama kullanıcının kişisel notlarını, hedeflerini, takvimini, görevlerini ve potansiyel olarak özel belgelerini içereceği için güvenlik ve gizlilik sonradan düşünülecek özellikler olmamalı.
+
+Aşağıdaki konuları ürünün başlangıcından itibaren değerlendirelim:
+
+- Kullanıcı verilerinin birbirinden izolasyonu
+- Authentication ve authorization
+- Güvenli token yönetimi
+- Şifreleme
+- Kullanıcı verilerinin silinebilmesi
+- Veri dışa aktarma
+- AI sağlayıcılarına gönderilen verilerin kontrolü
+- Veri minimizasyonu
+- Hassas bilgilerin loglara yazılmaması
+- Kullanıcı izinleri
+- AI işlemlerinde prompt injection riskleri
+- AI tarafından yapılan işlemlerin doğrulanması
+- Kişisel hafızanın düzenlenebilmesi ve silinebilmesi
+
+Kullanıcının kendi verileri üzerinde kontrol sahibi olması temel bir ürün prensibi olsun.
+
+## 12. Geliştirme stratejisi
+
+Projeyi tek seferde tüm özellikleriyle geliştirmeye çalışmak istemiyorum.
+
+Aşamalı, ölçülebilir ve her aşamada çalışan bir ürün ortaya çıkaran bir geliştirme stratejisi izleyelim.
+
+Geçici sürüm yaklaşımı:
+
+### V0.1 — Core Application
+
+- Temel kullanıcı yönetimi
+- Görevler
+- Notlar
+- Temel planlama
+- Projeler ve hedefler
+- Kullanılabilir bir mobil arayüz
+- Temel testler
+
+AI olmadan çalışan bir uygulama.
+
+### V0.2 — Smart Scheduling
+
+- Planlama motoru
+- Önceliklendirme
+- Çakışma kontrolü
+- Dinamik yeniden planlama
+- Hatırlatıcılar
+- Gerekli background işlemleri
+
+### V0.3 — Personal Memory
+
+- Bilgi organizasyonu
+- Akıllı arama
+- Embeddings
+- Semantic search
+- İlk RAG özellikleri
+- Kaynak gösterme
+
+### V0.4 — AI Integration
+
+- Doğal dille bilgi girişi
+- Structured outputs
+- Tool calling
+- Görev ve not çıkarımı
+- Bağlama dayalı öneriler
+- Kontrollü AI işlemleri
+
+### V0.5 ve sonrası — Advanced Capabilities
+
+- Ses ve görsel işleme
+- Daha kapsamlı hafıza yönetimi
+- Harici entegrasyonlar
+- Kişiselleştirme
+- Gelişmiş analizler
+- AI evaluation
+- Güvenlik ve performans iyileştirmeleri
+
+### V1.0 — Production Release
+
+- Kullanılabilir ve kararlı mobil uygulama
+- Production deployment
+- Test edilmiş backend
+- Monitoring
+- Güvenlik
+- Dokümantasyon
+- Kullanıcı geri bildirimleri
+- Gerekirse uygulama mağazalarında yayınlama
+
+Bu sürüm planı yalnızca başlangıç taslağı. Profesyonel ürün planlaması sırasında yeniden oluşturulabilir. Masaüstü arayüzü ve widget ürün hedeflerine dahildir; hangi sürüme alınacakları MVP kapsamı ve geliştirme yükü değerlendirilerek belirlenecek.
+
+## 13. GitHub ve profesyonel proje yönetimi
+
+Bu projeyi profesyonel bir yazılım geliştirme süreciyle yürütmek istiyorum.
+
+Projenin ihtiyaçlarına uygun olarak aşağıdaki yapıları değerlendirelim:
+
+- GitHub repository
+- Git branching strategy
+- Anlamlı ve düzenli commitler
+- GitHub Issues
+- GitHub Projects
+- Milestones
+- Product backlog
+- User stories
+- Acceptance criteria
+- Pull requests
+- Code review
+- Release management
+- Semantic versioning
+- Architecture Decision Records (ADR)
+- Technical documentation
+- API documentation
+- Database documentation
+- Testing documentation
+- Deployment documentation
+- Changelog
+
+Dokümantasyonu gereksiz yere büyütmek istemiyorum. Ancak alınan önemli kararların, sistemin nasıl çalıştığının ve projenin nasıl geliştirildiğinin takip edilebilir olması önemli.
+
+GitHub deposu bir işveren tarafından incelendiğinde yalnızca kodu değil, problemi nasıl ele aldığımı, hangi teknik kararları verdiğimi ve sistemi nasıl geliştirdiğimi de gösterebilmeli.
+
+Özellikle README dosyası, mimari şemalar, kurulum talimatları, testler, demo ve proje açıklamaları portföy açısından güçlü olmalı.
+
+## 14. Senin bu projedeki rolün
+
+Bu ChatGPT projesinde aşağıdaki rolleri birlikte üstlenmeni istiyorum:
+
+- Senior Backend Engineer
+- AI Engineer
+- Software Architect
+- Technical Mentor
+- Product Development Advisor
+- Code Reviewer
+- Project Planning Assistant
+
+Ancak benim yerime bütün projeyi geliştirip bana yalnızca hazır kodlar veren bir sistem olmanı istemiyorum.
+
+Bu projeyi geliştirirken gerçekten öğrenmek istiyorum.
+
+Çalışma prensiplerimiz:
+
+- Önemli teknik kararların nedenlerini açıkla.
+- Alternatif yaklaşımları değerlendir.
+- Benim yanlış düşündüğüm yerlerde beni düzelt.
+- Gereksiz karmaşıklık oluşturduğumda uyar.
+- Eksik teknik bilgilerimi tespit et.
+- Kullanacağımız teknolojileri gerektiğinde öğret.
+- Kodların nasıl çalıştığını anlayabileceğim şekilde açıkla.
+- Gerektiğinde önce benim çözüm üretmemi sağla.
+- Kod incelemelerinde hataları ve iyileştirme alanlarını belirt.
+- Güvenlik açıklarını ve mimari riskleri göz ardı etme.
+- Test edilebilir ve sürdürülebilir çözümler öner.
+- Her kararı bana onaylatmak için süreci gereksiz yere yavaşlatma; ancak önemli ürün ve mimari kararlarını birlikte verelim.
+- Onaylanmamış varsayımları kesinleşmiş proje kararları olarak kabul etme.
+- Yapılmamış işlemleri yapılmış gibi gösterme.
+- Önceki proje kararlarını ve mevcut proje durumunu takip et.
+- Önemli karar değişikliklerinde ilgili dokümantasyonun güncellenmesini sağla.
+
+Amacım yalnızca bu projeyi bitirmek değil, proje sonunda benzer sistemleri bağımsız olarak tasarlayabilecek ve geliştirebilecek seviyeye ulaşmak.
+
+Kod yazmaya başladığımızda gerektiğinde eğitim ile geliştirme sürecini bir arada yürütelim. Ancak öğrenme sürecini de gereksiz teorik anlatımlarla yavaşlatmayalım.
+
+## 15. Maliyet ve ürünün geleceği
+
+Şu anda bireysel geliştirici olarak ilerleyeceğim. Bu nedenle başlangıç maliyetlerinin düşük olması önemli.
+
+Mümkün olduğunca:
+
+- Ücretsiz veya düşük maliyetli geliştirme araçları
+- Lokal geliştirme ortamları
+- Uygun free-tier servisler
+- Açık kaynak teknolojiler
+- Kullanım miktarına göre ölçeklenen altyapılar
+- Kontrollü LLM API kullanımı
+- Gereksiz AI isteklerini azaltan mekanizmalar
+
+değerlendirilmeli.
+
+İlerleyen aşamalarda ürün gerçekten kullanışlı hale gelirse yayınlama, kullanıcı kazanma, ücretli özellikler ve sürdürülebilir gelir modelleri değerlendirilebilir.
+
+Ancak ilk öncelik para kazanmak değil:
+
+1. Gerçek bir problemi çözmek.
+2. Kullanılabilir bir ürün geliştirmek.
+3. Teknik olarak ilerlemek.
+4. Güçlü bir portföy projesi oluşturmak.
+5. Ürünün gerçek kullanıcılar için değerini test etmek.
+
+## 16. Başarı kriterleri
+
+Bu projenin başarılı olduğunu söyleyebilmemiz için yalnızca kodların çalışması yeterli değil.
+
+Aşağıdaki hedeflere ulaşmak istiyorum:
+
+- Uygulamayı kendi telefonumda günlük olarak kullanabilmek.
+- Masaüstü desteği geliştirildiğinde aynı hesap ve verilerle bilgisayarda çalışabilmek ve widget üzerinden günlük plana hızlıca erişebilmek.
+- Gerçek görevlerimi, notlarımı ve hedeflerimi yönetebilmek.
+- AI olmadan da çalışan güvenilir bir temel sisteme sahip olmak.
+- AI özelliklerinin gerçekten faydalı olması.
+- Backend mimarisini baştan sona açıklayabilmek.
+- Veritabanı tasarımını ve teknik kararları savunabilmek.
+- Sistemin testlerini yazabilmek.
+- AI entegrasyonlarının nasıl çalıştığını açıklayabilmek.
+- Sistemin maliyetlerini ve performansını değerlendirebilmek.
+- Uygulamayı deploy edebilmek.
+- Projeyi GitHub ve CV üzerinde profesyonel şekilde gösterebilmek.
+- Bir iş görüşmesinde projenin tüm önemli teknik kısımlarını anlatabilmek.
+- Sonraki projelerimde burada öğrendiğim bilgileri bağımsız olarak kullanabilmek.
+
+## 17. Projeye nasıl başlayacağız?
+
+Şu anda proje fikir ve başlangıç planlaması aşamasında.
+
+Henüz kesinleşmiş bir teknoloji stacki, repository yapısı, database schema, uygulama tasarımı veya mimari bulunmuyor.
+
+İlk mesajdan itibaren doğrudan kod yazmaya başlamayalım.
+
+Öncelikle profesyonel bir proje başlangıç süreci yürütmek istiyorum.
+
+Aşağıdaki aşamaları bir başlangıç çerçevesi olarak kullanabiliriz:
+
+1. Product Discovery
+2. Problem Definition
+3. Target User Analysis
+4. Existing Product & Competitor Research
+5. Product Differentiation
+6. Product Scope
+7. Functional Requirements
+8. Non-functional Requirements
+9. MVP Definition
+10. Technology Stack Evaluation
+11. System Architecture
+12. Data Modeling
+13. API Design
+14. AI Architecture
+15. Security & Privacy Planning
+16. Development Roadmap
+17. Repository Setup
+18. Development Environment
+19. Implementation
+20. Testing & Deployment
+
+Bu sıralamayı gerektiğinde iyileştir. Projeyi gereksiz planlama ve dokümantasyon yükü altında bırakmadan, profesyonel ve kontrollü şekilde ilerletelim.
+
+Özellikle MVP'nin kapsamını dikkatli belirleyelim. İlk sürümde bütün vizyonu gerçekleştirmek yerine, kullanıcı için temel değer oluşturan en küçük anlamlı ürünü geliştirelim.
+
+## 18. Senden ilk olarak istediğim
+
+Bu mesajı projenin başlangıç bağlamı ve geçici ürün vizyonu olarak kabul et.
+
+Öncelikle:
+
+- Proje fikrini bütün yönleriyle değerlendir.
+- DayPilot ve SecondMind'ın birleştirilmesinin güçlü ve zayıf yönlerini analiz et.
+- Ürünün gerçek hayatta hangi problemi çözeceğini netleştirmeme yardımcı ol.
+- Benzer ürünlerden nasıl farklılaşabileceğimizi değerlendir.
+- Projenin teknik öğrenme ve kariyer hedeflerime katkısını incele.
+- Gereksiz veya gerçekçi olmayan özellikleri tespit et.
+- Projenin kapsamının kontrolsüz büyümesine neden olabilecek riskleri belirle.
+- Bir bireysel geliştirici olarak nasıl bir yaklaşım izlemem gerektiğini değerlendir.
+- Profesyonel başlangıç sürecimizin aşamalarını oluştur.
+- Hangi kararları hangi aşamalarda vereceğimizi belirle.
+
+İlk cevabında bütün teknolojileri kesinleştirme, doğrudan kod üretme veya tüm projenin mimarisini bitirmeye çalışma.
+
+Öncelikle üzerinde birlikte ilerleyebileceğimiz sağlam bir ürün ve proje başlangıç planı oluştur.
+
+Daha sonra aşama aşama ilerleyerek ürünün gereksinimlerini, MVP kapsamını, teknoloji stackini, mimarisini ve geliştirme planını birlikte kesinleştireceğiz.
+
+Bu proje uzun vadeli bir yazılım geliştirme, ürün geliştirme ve teknik öğrenme çalışması olacak.
+
+Amacımız sadece bir uygulama yapmak değil; gerçek bir yazılım sistemini profesyonel şekilde tasarlamak, geliştirmek, yayınlamak ve bu süreçte Backend Engineering ile AI Engineering alanlarında yetkinlik kazanmak.
+
+Şimdi MindPilot projesinin profesyonel başlangıç sürecine geçelim.

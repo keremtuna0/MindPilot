@@ -1,0 +1,11 @@
+# Local environment values; add a documented example only when needed.
+.env
+.env.*
+!.env.example
+
+# Python bytecode produced by previous document transfer helpers.
+__pycache__/
+*.pyc
+
+# Local document transfer helpers are not application source.
+/library_helpers/
